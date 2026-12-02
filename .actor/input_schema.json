@@ -7,6 +7,7 @@
       "title": "Operation Mode",
       "type": "string",
       "description": "Choose which Face Search AI workflow to run.",
+      "editor": "select",
       "default": "reverse_search",
       "enum": ["reverse_search", "auto_review", "dmca_draft"],
       "enumTitles": [
@@ -45,17 +46,21 @@
     "dmcaReason": {
       "title": "DMCA / Removal Basis",
       "type": "string",
+      "description": "Legal or policy basis for the takedown packet (copyright, privacy, or impersonation).",
+      "editor": "select",
       "default": "copyright",
       "enum": ["copyright", "privacy", "impersonation"]
     },
     "requesterName": {
       "title": "Requester Full Legal Name (optional, for dmca_draft)",
       "type": "string",
+      "description": "Optional full legal name to prefill in the generated DMCA/privacy notice.",
       "editor": "textfield"
     },
     "requesterEmail": {
       "title": "Requester Contact Email (optional, for dmca_draft)",
       "type": "string",
+      "description": "Optional reply email address to prefill in the generated DMCA/privacy notice.",
       "editor": "textfield"
     },
     "apiBaseUrl": {
