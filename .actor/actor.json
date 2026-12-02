@@ -1,0 +1,13 @@
+{
+  "actorSpecification": 1,
+  "name": "face-search-ai-official",
+  "title": "Face Search AI (Official) — Reverse Face Search, Auto-Review & DMCA Concierge",
+  "description": "Official Face Search AI Apify Actor. Run reverse face search from public image URLs, generate Auto-Review public-source identity briefs, draft multi-platform DMCA/Privacy takedown notices, or rank event video casts via the official api-v2.facesearchai.com API.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "python-start"
+  },
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile"
+}

@@ -1,0 +1,70 @@
+{
+  "title": "Face Search AI (Official) Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Operation Mode",
+      "type": "string",
+      "description": "Choose which Face Search AI workflow to run.",
+      "default": "reverse_search",
+      "enum": ["reverse_search", "auto_review", "dmca_draft"],
+      "enumTitles": [
+        "Reverse Face Search (+ Optional Auto-Review)",
+        "Auto-Review Identity Brief (from matched URLs)",
+        "DMCA & Privacy Takedown Packet (from matched URLs)"
+      ]
+    },
+    "apiKey": {
+      "title": "Face Search AI API Key",
+      "type": "string",
+      "description": "Your official Face Search AI API key from https://www.facesearchai.com/api-access (required for reverse_search).",
+      "editor": "textfield",
+      "isSecret": true
+    },
+    "imageUrls": {
+      "title": "Public Image URLs (for reverse_search)",
+      "type": "array",
+      "description": "List of public HTTPS image URLs containing a clear face to search.",
+      "editor": "stringList",
+      "default": []
+    },
+    "includeAutoReview": {
+      "title": "Include Auto-Review Identity Brief",
+      "type": "boolean",
+      "description": "Automatically synthesize top matched URLs into a concise public-source identity brief.",
+      "default": true
+    },
+    "sourceUrls": {
+      "title": "Matched Page URLs (for auto_review or dmca_draft)",
+      "type": "array",
+      "description": "Public webpage URLs to cross-reference or include in a DMCA/Privacy takedown packet.",
+      "editor": "stringList",
+      "default": []
+    },
+    "dmcaReason": {
+      "title": "DMCA / Removal Basis",
+      "type": "string",
+      "default": "copyright",
+      "enum": ["copyright", "privacy", "impersonation"]
+    },
+    "requesterName": {
+      "title": "Requester Full Legal Name (optional, for dmca_draft)",
+      "type": "string",
+      "editor": "textfield"
+    },
+    "requesterEmail": {
+      "title": "Requester Contact Email (optional, for dmca_draft)",
+      "type": "string",
+      "editor": "textfield"
+    },
+    "apiBaseUrl": {
+      "title": "API Base URL",
+      "type": "string",
+      "description": "Official Face Search AI v2 endpoint.",
+      "default": "https://api-v2.facesearchai.com",
+      "editor": "textfield"
+    }
+  },
+  "required": ["mode"]
+}
