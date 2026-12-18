@@ -6,31 +6,33 @@
     "mode": {
       "title": "Operation Mode",
       "type": "string",
-      "description": "Choose which Face Search AI workflow to run.",
+      "description": "Choose which Face Search AI workflow to run. Only reverse_search spends prepaid Face Search AI API credits.",
       "editor": "select",
       "default": "reverse_search",
       "enum": [
         "reverse_search",
         "auto_review",
-        "dmca_draft"
+        "dmca_draft",
+        "b2b_quote"
       ],
       "enumTitles": [
-        "One credit per successful search",
-        "Matched page preview",
-        "Removal coverage preview"
+        "Reverse Face Search (1 API credit per successful search)",
+        "Auto-Review Matched Page Preview (0 API credits)",
+        "DMCA & Privacy Removal Coverage Preview (0 API credits)",
+        "B2B Pricing Quote & Checkout Bridge (0 API credits, no charge)"
       ]
     },
     "confirmShare": {
       "title": "Allow sending these links to Face Search AI",
       "type": "boolean",
-      "description": "Submit only public HTTPS links you have permission to share. Runs and datasets can retain data.",
+      "description": "Required for reverse_search, auto_review, and dmca_draft. Submit only public HTTPS links you have permission to share. Runs and datasets can retain data.",
       "default": false
     },
     "maxSearchCredits": {
       "title": "Search credit limit for this run",
       "type": "integer",
       "editor": "number",
-      "description": "One credit per successful API search. Zero disables searches. Check your balance before retrying.",
+      "description": "One credit per successful API search (1–10 per run). Zero disables searches. Check your balance before retrying a timeout.",
       "minimum": 0,
       "maximum": 10,
       "default": 0
@@ -38,40 +40,81 @@
     "apiKey": {
       "title": "Face Search AI API Key",
       "type": "string",
-      "description": "Your official Face Search AI API key from https://www.facesearchai.com/api-access (required for reverse_search).",
+      "description": "Your official Face Search AI API key from https://www.facesearchai.com/api-access (required only for reverse_search).",
       "editor": "textfield",
       "isSecret": true
     },
     "imageUrls": {
       "title": "Public Image URLs (for reverse_search)",
       "type": "array",
-      "description": "List of public HTTPS image URLs containing a clear face to search.",
+      "description": "List of public HTTPS image URLs containing a clear face to search (count must not exceed maxSearchCredits).",
       "editor": "stringList",
       "default": []
     },
     "includeAutoReview": {
       "title": "Preview matched pages",
       "type": "boolean",
-      "description": "Send matched public links for a coverage summary without another search.",
+      "description": "Send matched public links from reverse_search for a coverage summary without spending another search credit.",
       "default": false
     },
     "sourceUrls": {
       "title": "Matched Page URLs (for auto_review or dmca_draft)",
       "type": "array",
-      "description": "Public HTTPS page links for a coverage preview. No notices are filed.",
+      "description": "Public HTTPS page links for a coverage preview (up to 40 for auto_review, up to 30 for dmca_draft). No notices are filed.",
       "editor": "stringList",
       "default": []
     },
     "dmcaReason": {
       "title": "DMCA / Removal Basis",
       "type": "string",
-      "description": "Legal or policy basis for the takedown packet (copyright, privacy, or impersonation).",
+      "description": "Legal or policy basis for the takedown coverage preview (copyright, privacy, or impersonation).",
       "editor": "select",
       "default": "copyright",
       "enum": [
         "copyright",
         "privacy",
         "impersonation"
+      ]
+    },
+    "quoteProduct": {
+      "title": "B2B Quote Product (for b2b_quote)",
+      "type": "string",
+      "description": "Select whether to quote prepaid API credit packs ($50–$1,250+) or Done-For-You DMCA Concierge packages ($49–$199). Never charges a card.",
+      "editor": "select",
+      "default": "api_credits",
+      "enum": [
+        "api_credits",
+        "dmca_concierge"
+      ],
+      "enumTitles": [
+        "Prepaid API Credit Pack ($50–$1,250+)",
+        "DMCA & Privacy Removal Concierge ($49–$199)"
+      ]
+    },
+    "quoteCredits": {
+      "title": "API Credits to Quote (for b2b_quote + api_credits)",
+      "type": "integer",
+      "editor": "number",
+      "description": "Prepaid API credit quantity to quote (1–3,999,999; first-time API purchase starts at 100 credits / $50, volume pricing drops to $0.25/credit at 5,000+).",
+      "minimum": 1,
+      "maximum": 3999999,
+      "default": 100
+    },
+    "dmcaPackageId": {
+      "title": "DMCA Concierge Package (for b2b_quote + dmca_concierge)",
+      "type": "string",
+      "description": "Done-For-You DMCA / Privacy Concierge tier to quote ($49, $149, or $199 one-time). Opening the review link never charges you.",
+      "editor": "select",
+      "default": "global_optout_49",
+      "enum": [
+        "global_optout_49",
+        "single_photo_filing",
+        "full_sweep_199"
+      ],
+      "enumTitles": [
+        "Multi-Platform Opt-Out Concierge ($49, up to 10 URLs)",
+        "Single-Photo Concierge Takedown Filing ($149, 1 URL)",
+        "Full-Sweep Priority DMCA Takedown ($199, up to 10 URLs)"
       ]
     }
   },

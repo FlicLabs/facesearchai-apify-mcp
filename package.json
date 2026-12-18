@@ -1,0 +1,23 @@
+{
+  "name": "@facesearchai/apify-mcp",
+  "version": "1.2.0",
+  "description": "Official Face Search AI Apify Actor & Zero-Dependency MCP Server — Reverse Face Search, Auto-Review Coverage Preview, DMCA Takedown Concierge, Event Room Matchmaker, and B2B Pricing & Checkout Bridge.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "bin": {
+    "facesearchai-mcp": "./mcp/server.mjs"
+  },
+  "scripts": {
+    "start": "node mcp/server.mjs",
+    "test": "node --test mcp/server.test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/FlicLabs/facesearchai-apify-mcp.git"
+  },
+  "homepage": "https://www.facesearchai.com/api-access"
+}

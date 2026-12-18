@@ -1,9 +1,9 @@
 {
   "actorSpecification": 1,
   "name": "face-search-ai-official",
-  "title": "Face Search AI — prepaid API searches and coverage previews",
-  "description": "Use your own API key and a limit of 1–10 credits per run. Search only with permission. Preview matched pages or removal coverage without filing a notice.",
-  "version": "1.0",
+  "title": "Face Search AI — Reverse Face Search, Previews & B2B Quotes",
+  "description": "Official Face Search AI Apify Actor. Run BYOK prepaid reverse face searches (1–10 credits/run), preview Auto-Review or DMCA coverage, or generate zero-charge B2B API credit & DMCA Concierge quotes.",
+  "version": "1.2",
   "buildTag": "latest",
   "meta": {
     "templateId": "python-start"

@@ -1,7 +1,7 @@
 {
   "actorOutputSchemaVersion": 1,
   "title": "Face Search AI Output",
-  "description": "Search results or coverage summaries. Keep the dataset private.",
+  "description": "Redacted search results, coverage previews, or B2B pricing quotes. Keep the dataset private.",
   "properties": {
     "results": {
       "type": "string",
