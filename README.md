@@ -1,41 +1,15 @@
-# Face Search AI — Official Apify Actor & MCP Server
+# Face Search AI connectors
 
-Official developer integration package for **Face Search AI** (`https://www.facesearchai.com`), built on our production v2 API (`https://api-v2.facesearchai.com`).
+Compare plans, quote prepaid API credits and get glasses setup instructions at https://www.facesearchai.com/api/mcp. This public endpoint does not search photos or pair devices. Start pairing on your device and approve it at https://www.facesearchai.com/glasses. Keep device codes, keys and photo links out of public MCP requests.
 
-## 1. Deploy to Apify Store
+Use `prepare_checkout` for 100, 250, 500, 1,000, 2,500 or 5,000 prepaid API credits. One successful API search uses one credit. The first purchase is at least 100 credits ($50). Eligible customers can buy smaller top-ups online. Review quantity and price before buying. Opening the checkout link cannot charge you. Prepaid API credits are separate from subscriptions and web credits. If you consent to analytics and marketing, a temporary reference in the checkout tab can match a quote to a completed purchase after credits are issued. The report excludes photos, results and account details.
 
-1. Install & sign in to the Apify CLI:
-   ```bash
-   npm install -g apify-cli
-   apify login
-   ```
-2. Push this official Actor to your Apify account:
-   ```bash
-   cd /Users/jack/.gemini/antigravity/scratch/facesearchai-apify-mcp
-   apify push
-   ```
-3. Publish it on Apify Store under **Privacy Verification & Visual OSINT** and configure Pay-Per-Result or BYO API key monetization (get official API keys at `https://www.facesearchai.com/api-access`).
+## Local MCP and Apify
 
-## 2. Run as a Zero-Dependency MCP Server (Claude, Cursor, Antigravity, Codex)
+Both send data to Face Search AI. Submit only data you have permission to share. For URL inputs, use public HTTPS links. Get a key at https://www.facesearchai.com/api-access. Keep it out of chat.
 
-Requires Node.js 22+ (zero `npm install` needed):
+For local searches, set `FACESEARCH_API_KEY` and a per-process `FACESEARCH_CREDIT_LIMIT` of 1–10 in the server environment. Launch `node mcp/server.mjs` from the repository root with Node.js 22 or newer. The MCP client should ask the user before sending data and before spending a credit. Set `confirmShare=true` to send data and `confirmCredit=true` for a one-credit search. Even failed attempts count toward the local limit, which resets on restart. The API refunds explicit search failures. Check your balance before retrying a timeout.
 
-```json
-{
-  "mcpServers": {
-    "facesearch-ai": {
-      "command": "node",
-      "args": ["/Users/jack/.gemini/antigravity/scratch/facesearchai-apify-mcp/mcp/server.mjs"],
-      "env": {
-        "FACESEARCH_API_KEY": "your_official_api_key"
-      }
-    }
-  }
-}
-```
+For this Apify source version, set `confirmShare=true`. For searches, supply your key in the secret `apiKey` field and set `maxSearchCredits` to 1–10 per run instead of `confirmCredit`. Apify can charge for runs and retain inputs and results. Keep the dataset private.
 
-### Exposed MCP Tools
-- `facesearch_reverse_search`: Reverse face search from any public HTTPS image URL.
-- `facesearch_auto_review`: Cross-reference matched public URLs into a concise Identity Brief.
-- `facesearch_dmca_draft`: Draft formal 17 U.S.C. § 512(c)(3) DMCA / GDPR Art. 17 takedown packets mapped to official platform portals.
-- `facesearch_room_match`: Rank parsed event/video faces against a networking bio and goal.
+Auto-review is off by default. It previews matched pages without another search. Removal tools preview coverage without filing a notice. The local room preview sends the supplied bio and cast to the API.

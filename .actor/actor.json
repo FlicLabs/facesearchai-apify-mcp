@@ -1,8 +1,8 @@
 {
   "actorSpecification": 1,
   "name": "face-search-ai-official",
-  "title": "Face Search AI (Official) — Reverse Face Search, Auto-Review & DMCA Concierge",
-  "description": "Official Face Search AI Apify Actor. Run reverse face search from public image URLs, generate Auto-Review public-source identity briefs, draft multi-platform DMCA/Privacy takedown notices, or rank event video casts via the official api-v2.facesearchai.com API.",
+  "title": "Face Search AI — prepaid API searches and coverage previews",
+  "description": "Use your own API key and a limit of 1–10 credits per run. Search only with permission. Preview matched pages or removal coverage without filing a notice.",
   "version": "1.0",
   "buildTag": "latest",
   "meta": {

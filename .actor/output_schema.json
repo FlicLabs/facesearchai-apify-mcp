@@ -1,7 +1,7 @@
 {
   "actorOutputSchemaVersion": 1,
   "title": "Face Search AI Output",
-  "description": "Structured reverse face search matches, AI Auto-Review identity briefs, or DMCA/privacy takedown packets.",
+  "description": "Search results or coverage summaries. Keep the dataset private.",
   "properties": {
     "results": {
       "type": "string",

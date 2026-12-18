@@ -9,12 +9,31 @@
       "description": "Choose which Face Search AI workflow to run.",
       "editor": "select",
       "default": "reverse_search",
-      "enum": ["reverse_search", "auto_review", "dmca_draft"],
+      "enum": [
+        "reverse_search",
+        "auto_review",
+        "dmca_draft"
+      ],
       "enumTitles": [
-        "Reverse Face Search (+ Optional Auto-Review)",
-        "Auto-Review Identity Brief (from matched URLs)",
-        "DMCA & Privacy Takedown Packet (from matched URLs)"
+        "One credit per successful search",
+        "Matched page preview",
+        "Removal coverage preview"
       ]
+    },
+    "confirmShare": {
+      "title": "Allow sending these links to Face Search AI",
+      "type": "boolean",
+      "description": "Submit only public HTTPS links you have permission to share. Runs and datasets can retain data.",
+      "default": false
+    },
+    "maxSearchCredits": {
+      "title": "Search credit limit for this run",
+      "type": "integer",
+      "editor": "number",
+      "description": "One credit per successful API search. Zero disables searches. Check your balance before retrying.",
+      "minimum": 0,
+      "maximum": 10,
+      "default": 0
     },
     "apiKey": {
       "title": "Face Search AI API Key",
@@ -31,15 +50,15 @@
       "default": []
     },
     "includeAutoReview": {
-      "title": "Include Auto-Review Identity Brief",
+      "title": "Preview matched pages",
       "type": "boolean",
-      "description": "Automatically synthesize top matched URLs into a concise public-source identity brief.",
-      "default": true
+      "description": "Send matched public links for a coverage summary without another search.",
+      "default": false
     },
     "sourceUrls": {
       "title": "Matched Page URLs (for auto_review or dmca_draft)",
       "type": "array",
-      "description": "Public webpage URLs to cross-reference or include in a DMCA/Privacy takedown packet.",
+      "description": "Public HTTPS page links for a coverage preview. No notices are filed.",
       "editor": "stringList",
       "default": []
     },
@@ -49,27 +68,14 @@
       "description": "Legal or policy basis for the takedown packet (copyright, privacy, or impersonation).",
       "editor": "select",
       "default": "copyright",
-      "enum": ["copyright", "privacy", "impersonation"]
-    },
-    "requesterName": {
-      "title": "Requester Full Legal Name (optional, for dmca_draft)",
-      "type": "string",
-      "description": "Optional full legal name to prefill in the generated DMCA/privacy notice.",
-      "editor": "textfield"
-    },
-    "requesterEmail": {
-      "title": "Requester Contact Email (optional, for dmca_draft)",
-      "type": "string",
-      "description": "Optional reply email address to prefill in the generated DMCA/privacy notice.",
-      "editor": "textfield"
-    },
-    "apiBaseUrl": {
-      "title": "API Base URL",
-      "type": "string",
-      "description": "Official Face Search AI v2 endpoint.",
-      "default": "https://api-v2.facesearchai.com",
-      "editor": "textfield"
+      "enum": [
+        "copyright",
+        "privacy",
+        "impersonation"
+      ]
     }
   },
-  "required": ["mode"]
+  "required": [
+    "mode"
+  ]
 }
